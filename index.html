@@ -1,0 +1,48 @@
+<div id="radio-container" style="font-family: sans-serif !important; background-color: #121212 !important; color: white !important; text-align: center !important; padding: 20px !important; width: 100% !important; min-height: 100vh !important; margin: 0 !important; box-sizing: border-box !important; display: flex !important; flex-direction: column !important; justify-content: center !important;">
+    
+    <h1 id="stationName" style="font-size: 32px !important; color: #ffcc00 !important; margin: 0 0 10px 0 !important;">Loading...</h1>
+    <p style="font-size: 18px !important; color: #aaa !important; margin-bottom: 40px !important; font-style: italic !important;">Developed by: Neeraj Gupta</p>
+    
+    <video id="my-radio-video" controls playsinline style="width: 90% !important; height: 120px !important; border-radius: 15px !important; margin: 0 auto 40px auto !important; background-color: #000 !important;"></video>
+    
+    <div style="display: flex !important; justify-content: center !important; gap: 20px !important; width: 90% !important; margin: 0 auto !important;">
+        <button id="prevBtn" style="padding: 30px 0 !important; font-size: 22px !important; font-weight: bold !important; cursor: pointer !important; border: none !important; border-radius: 20px !important; background-color: #ffcc00 !important; color: #121212 !important; width: 48% !important;">Previous</button>
+        <button id="nextBtn" style="padding: 30px 0 !important; font-size: 22px !important; font-weight: bold !important; cursor: pointer !important; border: none !important; border-radius: 20px !important; background-color: #ffcc00 !important; color: #121212 !important; width: 48% !important;">Next</button>
+    </div>
+
+    <div style="margin-top: 50px !important; font-size: 16px !important; color: #666 !important;">
+        <p>For support, contact: <strong>9871262592</strong></p>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script>
+    (function() {
+        const video = document.getElementById('my-radio-video');
+        const stationName = document.getElementById('stationName');
+        const stations = [
+            { name: "Vividh Bharati Bhopal", url: "https://air.pc.cdn.bitgravity.com/air/live/pbaudio001/playlist.m3u8" },
+            { name: "Akashvani Bhopal", url: "https://air.pc.cdn.bitgravity.com/air/live/pbaudio146/chunklist.m3u8" }
+        ];
+
+        let currentIndex = 0;
+        let hls = new Hls();
+
+        function loadStation(index) {
+            stationName.innerText = stations[index].name;
+            if (Hls.isSupported()) {
+                hls.loadSource(stations[index].url);
+                hls.attachMedia(video);
+            } else {
+                video.src = stations[index].url;
+            }
+            // ऑटो-प्ले का प्रयास
+            video.play().catch(function() { console.log("Autoplay blocked, waiting for user."); });
+        }
+
+        document.getElementById('nextBtn').onclick = () => { currentIndex = (currentIndex + 1) % stations.length; loadStation(currentIndex); };
+        document.getElementById('prevBtn').onclick = () => { currentIndex = (currentIndex - 1 + stations.length) % stations.length; loadStation(currentIndex); };
+        
+        loadStation(0);
+    })();
+</script>
